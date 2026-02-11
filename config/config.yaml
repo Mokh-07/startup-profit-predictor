@@ -1,0 +1,63 @@
+# ============================================================
+# Project Configuration
+# ============================================================
+
+project:
+  name: "Startup Profit Predictor"
+  version: "1.0.0"
+  description: "Regression analysis to predict startup profitability"
+
+# ============================================================
+# Data Configuration
+# ============================================================
+data:
+  raw_path: "data/raw/50_Startups.csv"
+  processed_path: "data/processed/"
+  target_column: "Profit"
+  feature_columns:
+    - "R&D Spend"
+    - "Administration"
+    - "Marketing Spend"
+    - "State"
+  categorical_columns:
+    - "State"
+  numerical_columns:
+    - "R&D Spend"
+    - "Administration"
+    - "Marketing Spend"
+
+# ============================================================
+# Model Configuration
+# ============================================================
+model:
+  test_size: 0.15
+  random_state: 725
+  significance_level: 0.05
+  models_dir: "models/"
+  
+  # Model 1: Full regression (all features)
+  full_model:
+    name: "model_complet"
+    filename: "model_complet.pkl"
+    random_state: 815
+
+  # Model 2: Simple regression (R&D Spend only)
+  simple_model:
+    name: "model_rd_only"
+    filename: "model_rd_only.pkl"
+    random_state: 725
+
+# ============================================================
+# Output Configuration
+# ============================================================
+output:
+  figures_dir: "results/figures/"
+  reports_dir: "results/reports/"
+  models_dir: "models/"
+
+# ============================================================
+# Logging
+# ============================================================
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
